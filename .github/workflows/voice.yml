@@ -1,0 +1,25 @@
+name: 목소리 만들기
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: voice
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 타입캐스트로 음성 생성
+        env:
+          TYPECAST_API_KEY: ${{ secrets.TYPECAST_API_KEY }}
+        run: python3 tools/make_voice.py
+      - name: 결과 저장
+        run: |
+          git config user.name "mulgomi-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voice
+          git diff --cached --quiet || { git commit -m "음성 추가"; git pull --rebase; git push; }
