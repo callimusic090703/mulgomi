@@ -2,7 +2,7 @@
 import base64, json, os, pathlib, sys, urllib.error, urllib.request
 
 API = "https://api.typecast.ai"
-VOICE, MODEL, TEMPO = "필재", "ssfm-v30", 1.2
+VOICE, MODEL, TEMPO = "필재", "ssfm-v30", 1.3
 MAX_CHARS = 1500      # 한 편 최대 글자 수
 MAX_FILES = 3         # 한 번에 만드는 최대 편수 (크레딧 보호)
 
